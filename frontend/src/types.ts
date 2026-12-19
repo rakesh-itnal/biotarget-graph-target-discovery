@@ -1,0 +1,4 @@
+export interface Association { target:{ensembl_id:string;approved_symbol?:string|null}; disease:{disease_id:string;name?:string|null}; association_score:number; datasource_scores:{source_id:string;score:number}[]; source:string; source_url:string; retrieved_at:string; }
+export interface GraphNode {id:string;kind:"disease"|"target";label:string;name?:string|null;}
+export interface GraphEdge {source:string;target:string;kind:string;score:number;source_name:string;source_url:string;retrieved_at:string;datasource_scores:{source_id:string;score:number}[];}
+export interface RankResult {target:{ensembl_id:string;approved_symbol?:string|null};disease:{disease_id:string;name?:string|null};association_score:number;evidence_coverage:number;priority_score:number;components:Record<string,number>;interpretation:string;}
