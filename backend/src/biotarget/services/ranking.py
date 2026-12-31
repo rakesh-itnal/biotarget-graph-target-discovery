@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from biotarget.domain.models import PrioritisationResult, TargetSummary, DiseaseSummary
+from biotarget.domain.models import DiseaseSummary, PrioritisationResult, TargetSummary
 
 
 def prioritise(rows: list[dict[str, Any]], weights: dict[str, float] | None = None) -> list[PrioritisationResult]:

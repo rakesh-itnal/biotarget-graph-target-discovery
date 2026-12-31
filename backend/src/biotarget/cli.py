@@ -1,6 +1,8 @@
 import argparse
+
 from biotarget.api.dependencies import get_settings
 from biotarget.repositories.graph_repository import GraphRepository
+
 
 def main() -> None:
     parser=argparse.ArgumentParser(description="BioTarget Graph utility")

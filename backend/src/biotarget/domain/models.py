@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 from pydantic import BaseModel, Field
 
 
@@ -28,7 +29,7 @@ class AssociationRecord(BaseModel):
     datasource_scores: list[DataSourceScore] = Field(default_factory=list)
     source: str = "Open Targets Platform"
     source_url: str
-    retrieved_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    retrieved_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class PrioritisationResult(BaseModel):

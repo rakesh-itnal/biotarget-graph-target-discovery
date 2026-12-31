@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+from typing import Any
+
 import networkx as nx
+
 from biotarget.repositories.graph_repository import GraphRepository
 
 
-def graph_metrics(repository: GraphRepository, disease_id: str) -> dict:
+def graph_metrics(repository: GraphRepository, disease_id: str) -> dict[str, Any]:
     payload = repository.graph_for_disease(disease_id)
-    graph = nx.Graph()
+    graph: nx.Graph[str] = nx.Graph()
     for node in payload["nodes"]:
         graph.add_node(node["id"], kind=node["kind"], label=node["label"])
     for edge in payload["edges"]:

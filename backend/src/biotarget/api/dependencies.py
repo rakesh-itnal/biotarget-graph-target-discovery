@@ -1,6 +1,8 @@
 from functools import lru_cache
+
 from biotarget.config import Settings
 from biotarget.repositories.graph_repository import GraphRepository
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

@@ -1,4 +1,7 @@
+from typing import Any
+
 from fastapi import APIRouter, Depends, HTTPException
+
 from biotarget.api.dependencies import get_settings
 from biotarget.clients.opentargets import OpenTargetsClient, UpstreamError
 from biotarget.config import Settings
@@ -6,7 +9,7 @@ from biotarget.config import Settings
 router = APIRouter(tags=["targets"])
 
 @router.get("/targets/{ensembl_id}")
-async def target_annotation(ensembl_id: str, settings: Settings = Depends(get_settings)) -> dict:
+async def target_annotation(ensembl_id: str, settings: Settings = Depends(get_settings)) -> dict[str, Any]:
     client = OpenTargetsClient(settings.opentargets_graphql_url, settings.request_timeout_seconds)
     try:
         result = await client.target(ensembl_id)

@@ -1,8 +1,10 @@
 import json
+
 import httpx
 import pytest
-from biotarget.clients.opentargets import OpenTargetsClient, DISEASE_TARGET_QUERY
 from biotarget.clients.chembl import ChEMBLClient
+from biotarget.clients.opentargets import DISEASE_TARGET_QUERY, OpenTargetsClient
+
 
 @pytest.mark.asyncio
 async def test_opentargets_client_uses_page_variables():

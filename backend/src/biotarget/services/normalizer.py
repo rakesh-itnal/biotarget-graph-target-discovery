@@ -1,9 +1,14 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
-from biotarget.domain.models import AssociationRecord, DataSourceScore, DiseaseSummary, TargetSummary
+from biotarget.domain.models import (
+    AssociationRecord,
+    DataSourceScore,
+    DiseaseSummary,
+    TargetSummary,
+)
 
 
 def normalise_disease_targets(payload: dict[str, Any], requested_disease_id: str, source_url: str) -> tuple[list[AssociationRecord], int]:
@@ -13,7 +18,7 @@ def normalise_disease_targets(payload: dict[str, Any], requested_disease_id: str
     association_block = disease.get("associatedTargets") or {}
     total_count = int(association_block.get("count") or 0)
     rows = association_block.get("rows") or []
-    retrieved = datetime.now(timezone.utc)
+    retrieved = datetime.now(UTC)
     output: list[AssociationRecord] = []
     for row in rows:
         target = row.get("target") or {}

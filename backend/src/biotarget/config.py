@@ -37,7 +37,7 @@ class Settings:
     log_level: str
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         try:
             from dotenv import load_dotenv
             load_dotenv()

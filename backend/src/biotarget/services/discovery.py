@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 from biotarget.clients.opentargets import OpenTargetsClient
 from biotarget.repositories.graph_repository import GraphRepository
 from biotarget.services.normalizer import normalise_disease_targets
@@ -11,7 +13,7 @@ class DiscoveryService:
         self.repository = repository
         self.endpoint = endpoint
 
-    async def discover_disease_targets(self, disease_id: str, page_index: int, page_size: int) -> dict:
+    async def discover_disease_targets(self, disease_id: str, page_index: int, page_size: int) -> dict[str, Any]:
         payload = await self.client.disease_targets(disease_id, page_index, page_size)
         records, count = normalise_disease_targets(payload, disease_id, self.endpoint)
         self.repository.upsert_associations(records)

@@ -1,13 +1,19 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from biotarget.domain.models import AssociationRecord, DataSourceScore, DiseaseSummary, TargetSummary
+from datetime import UTC, datetime
+
+from biotarget.domain.models import (
+    AssociationRecord,
+    DataSourceScore,
+    DiseaseSummary,
+    TargetSummary,
+)
 from biotarget.repositories.graph_repository import GraphRepository
 
 
 def load_synthetic_demo(repository: GraphRepository) -> int:
     disease = DiseaseSummary(disease_id="DEMO_DISEASE_001", name="Synthetic demo phenotype (not a real disease record)")
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     samples = [
         ("DEMO_TARGET_A", "GENEA", 0.91, [("genetics_demo", 0.8), ("literature_demo", 0.7)]),
         ("DEMO_TARGET_B", "GENEB", 0.72, [("genetics_demo", 0.6)]),

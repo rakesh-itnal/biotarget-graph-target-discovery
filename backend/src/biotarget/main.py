@@ -1,13 +1,17 @@
-from contextlib import asynccontextmanager
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
 from biotarget.api.dependencies import get_settings
 from biotarget.api.routes import chembl, demo, discovery, health, targets
 from biotarget.repositories.graph_repository import GraphRepository
 
+
 @asynccontextmanager
-async def lifespan(_: FastAPI):
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     settings=get_settings()
     logging.basicConfig(level=getattr(logging,settings.log_level,logging.INFO))
     GraphRepository(settings.sqlite_path).initialise()
